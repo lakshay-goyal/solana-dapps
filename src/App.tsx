@@ -28,7 +28,7 @@ export default function App() {
         <WalletModalProvider>
           <div className="min-h-screen minecraft-bg text-white flex flex-col items-center justify-center p-6 sm:p-8 font-pixel">
             <h1 className="text-3xl sm:text-5xl font-bold mb-10 text-center blocky-text animate-bounce-slow">
-              🟩 Solana BlockCraft 🟪
+              🟩 Solana DApps 🟪
             </h1>
             <div className="mb-10">
               <WalletMultiButton className="minecraft-btn" />
