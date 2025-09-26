@@ -1,6 +1,7 @@
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { useState } from "react";
+import "../minecraft.css";
 
 function ShowUsersBalance() {
   const [render, setRender] = useState(false);
@@ -12,7 +13,7 @@ function ShowUsersBalance() {
     if (wallet.publicKey) {
       setRender(false);
       const value = await connection.getBalance(wallet.publicKey);
-      setUserBalance(value/LAMPORTS_PER_SOL);
+      setUserBalance(value / LAMPORTS_PER_SOL);
       setRender(true);
     } else {
       alert("Connect with the Wallet");
@@ -20,16 +21,22 @@ function ShowUsersBalance() {
   }
 
   return (
-    <div className="p-4 bg-gray-800 rounded-lg shadow-xl m-4">
-      <h2 className="text-2xl font-bold text-white mb-4">Your Balance</h2>
+    <div className="minecraft-panel">
+      <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 blocky-text">
+        💰 Your Balance
+      </h2>
+
       <button
         onClick={showUserBalance}
-        className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mb-2"
+        className="minecraft-btn w-full mb-3"
       >
-        Show SOL balance
+        Show SOL Balance
       </button>
+
       {render && (
-        <p className="text-white text-lg">Balance: {userBalance} SOL</p>
+        <p className="text-green-300 font-pixel text-sm sm:text-base">
+          Balance: {userBalance} SOL
+        </p>
       )}
     </div>
   );

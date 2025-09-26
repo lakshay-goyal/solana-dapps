@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* Pixel font */
+.font-pixel {
+  font-family: 'Press Start 2P', cursive;
+}
+
+/* Background like Minecraft sky + dirt */
+.minecraft-bg {
+  background: url("https://i.etsystatic.com/22886966/r/il/ff3351/5095220072/il_fullxfull.5095220072_og1b.jpg");
+  background-size: cover;
+  background-repeat: repeat;
+}
+
+/* Blocky title text */
+.blocky-text {
+  text-shadow: 3px 3px #000, -3px -3px #000, 3px -3px #000, -3px 3px #000;
+}
+
+/* Blocky panels like Minecraft inventory slots */
+.minecraft-panel {
+  background: #8b5a2b;
+  border: 6px solid #4e3420;
+  box-shadow: inset 0 0 8px #2b1d10, 6px 6px #000;
+  padding: 20px;
+  border-radius: 0; /* no curves */
+}
+
+/* Minecraft button style */
+.minecraft-btn {
+  background: #3bb54a !important;
+  border: 4px solid #2a7a32 !important;
+  font-family: 'Press Start 2P', cursive !important;
+  padding: 12px 24px !important;
+  color: white !important;
+  text-transform: uppercase;
+  box-shadow: 4px 4px #1a471d;
+  transition: transform 0.1s ease-in-out;
+}
+.minecraft-btn:hover {
+  transform: translateY(-4px);
+  background: #2a7a32 !important;
+  box-shadow: 6px 6px #122f12;
+}
+
+/* Input styled like Minecraft chat box */
+.minecraft-input {
+  width: 100%;
+  padding: 12px;
+  background: #1c1c1c;
+  color: #fff;
+  border: 4px solid #555;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+  box-shadow: inset 2px 2px #000;
+}
+.minecraft-input:focus {
+  outline: none;
+  border-color: #3bb54a;
+  box-shadow: inset 2px 2px #000, 0 0 8px #3bb54a;
+}
+
+/* Slow bounce animation for the title */
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.animate-bounce-slow {
+  animation: bounce-slow 3s infinite;
+}
