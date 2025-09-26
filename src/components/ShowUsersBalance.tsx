@@ -20,9 +20,17 @@ function ShowUsersBalance() {
   }
 
   return (
-    <div>
-      <button onClick={showUserBalance}>Show SOL balance</button>
-      {render && <p>{userBalance}</p>}
+    <div className="p-4 bg-gray-800 rounded-lg shadow-xl m-4">
+      <h2 className="text-2xl font-bold text-white mb-4">Your Balance</h2>
+      <button
+        onClick={showUserBalance}
+        className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mb-2"
+      >
+        Show SOL balance
+      </button>
+      {render && (
+        <p className="text-white text-lg">Balance: {userBalance} SOL</p>
+      )}
     </div>
   );
 }

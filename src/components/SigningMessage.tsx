@@ -27,9 +27,21 @@ function SigningMessage() {
     alert(`Message signature: ${bs58.encode(signature)}`);
   }
   return (
-    <div>
-      <input id="message" type="text" placeholder="Message" ref={message} />
-      <button onClick={signingMessageHandler}>Sign Message</button>
+    <div className="p-4 bg-gray-800 rounded-lg shadow-xl m-4">
+      <h2 className="text-2xl font-bold text-white mb-4">Sign a Message</h2>
+      <input
+        id="message"
+        type="text"
+        placeholder="Message"
+        ref={message}
+        className="w-full p-2 mb-4 border border-gray-600 rounded bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:border-blue-500"
+      />
+      <button
+        onClick={signingMessageHandler}
+        className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+      >
+        Sign Message
+      </button>
     </div>
   );
 }
