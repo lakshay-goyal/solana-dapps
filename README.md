@@ -1,73 +1,95 @@
-# React + TypeScript + Vite
+# ⛏️ Solana DApps: Minecraft Edition
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![Solana DApps Screenshot](public/image.png)
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This project is a decentralized application (DApp) built on the Solana blockchain, featuring a unique Minecraft-themed user interface. It serves as a comprehensive example of how to interact with the Solana network using React, TypeScript, and the Solana Wallet Adapter.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+-   **Wallet Connection**: Seamlessly connect to your Solana wallet using the Wallet Adapter.
+-   **Airdrop Request**: Request SOL airdrops on the Devnet to fund your testing.
+-   **Balance Display**: View your connected wallet's current SOL balance.
+-   **Message Signing**: Demonstrate how to sign messages with your Solana wallet.
+-   **Transaction Sending**: Send SOL to other Solana addresses.
 
-## Expanding the ESLint configuration
+## Technologies Used
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+-   **React**: A JavaScript library for building user interfaces.
+-   **TypeScript**: A superset of JavaScript that adds static typing.
+-   **Vite**: A fast build tool that provides a lightning-fast development experience.
+-   **Solana Web3.js**: JavaScript SDK for interacting with the Solana blockchain.
+-   **Solana Wallet Adapter**: Provides a convenient way to connect various Solana wallets.
+-   **Tailwind CSS**: A utility-first CSS framework for rapid UI development.
+-   **Custom Minecraft CSS**: Unique styles to give the DApp a distinct Minecraft look and feel.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Prerequisites
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+-   Node.js (v18 or higher)
+-   npm or Yarn
+
+### Installation
+
+1.  **Clone the repository:**
+
+    ```bash
+    git clone https://github.com/lakshay-goyal/solana-dapps
+    cd solana-dapps
+    ```
+
+2.  **Install dependencies:**
+
+    ```bash
+    npm install
+    # or yarn install
+    ```
+
+### Running the DApp
+
+1.  **Start the development server:**
+
+    ```bash
+    npm run dev
+    # or yarn dev
+    ```
+
+    The DApp will be accessible at `http://localhost:5173` (or another port if 5173 is in use).
+
+2.  **Connect your Wallet**: Use a Solana wallet (e.g., Phantom, Solflare) compatible with the Solana Wallet Adapter. Ensure your wallet is set to the **Devnet**.
+
+## Project Structure
+
+```
+├── public/
+│   └── fevicon.png  (Your DApp's favicon)
+├── src/
+│   ├── components/       (Reusable React components)
+│   │   ├── Airdrop.tsx
+│   │   ├── Loading.tsx
+│   │   ├── SendTransactions.tsx
+│   │   ├── ShowUsersBalance.tsx
+│   │   └── SigningMessage.tsx
+│   ├── App.tsx           (Main application component)
+│   ├── index.css         (Tailwind CSS import)
+│   ├── main.tsx          (Entry point of the React application)
+│   └── minecraft.css     (Custom Minecraft-themed styles)
+├── .gitignore
+├── index.html
+├── package.json
+├── postcss.config.js
+├── README.md           (This file)
+├── tailwind.config.js
+├── tsconfig.json
+└── vite.config.ts
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Contributing
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Contributions are welcome! Please feel free to submit a pull request or open an issue.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## License
+
+This project is licensed under the MIT License.
